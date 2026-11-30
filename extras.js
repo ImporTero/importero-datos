@@ -124,7 +124,7 @@
         '<th style="padding:4px 6px 4px 0">SIM</th><th style="padding:4px 6px">Detalle</th><th style="padding:4px 6px;text-align:right">Derecho impo</th><th style="padding:4px 6px;text-align:right">Derecho expo</th><th style="padding:4px 0 4px 6px;text-align:right">Reintegro</th>' +
         (mer ? '<th style="padding:4px 0 4px 6px;text-align:right">Mercosur</th>' : '') + '</tr></thead><tbody>' +
         e.s.map(function (x) {
-          return '<tr style="border-top:1px solid var(--line,#DCD4C7)"><td style="padding:5px 6px 5px 0;font-family:IBM Plex Mono,monospace;white-space:nowrap">' + x[0] + '</td><td style="padding:5px 6px">' + x[5].replace(/[<>]/g, '') + '</td>' +
+          return '<tr style="border-top:1px solid var(--line,#DCD4C7)"><td style="padding:5px 6px 5px 0;font-family:IBM Plex Mono,monospace;white-space:nowrap">' + String(x[0]).replace(/[<>"']/g, '') + '</td><td style="padding:5px 6px">' + x[5].replace(/[<>]/g, '') + '</td>' +
             '<td style="padding:5px 6px;text-align:right;font-weight:600">' + pct(x[1]) + '</td><td style="padding:5px 6px;text-align:right">' + pct(x[2]) + '</td><td style="padding:5px 0 5px 6px;text-align:right">' + pct(x[3]) + '</td>' +
             (mer ? '<td style="padding:5px 0 5px 6px;text-align:right">' + pct(x[4]) + '</td>' : '') + '</tr>';
         }).join('') + '</tbody></table>';

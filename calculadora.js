@@ -207,7 +207,7 @@
   function usdU(x) { return 'USD ' + x.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function u2(x) { return x.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function pc(x) { return String(x).replace('.', ','); }
-  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function tope(v) { for (var i = 0; i < T.tasaEst.topes.length; i++) if (v <= T.tasaEst.topes[i][0]) return T.tasaEst.topes[i][1]; return Infinity; }
   function row(l, v, o) { o = o || {}; return '<tr' + (o.c ? ' class="' + o.c + '"' : '') + '><td>' + l + (o.cf ? '<span class="cf">' + (o.cft || 'se recupera') + '</span>' : '') + '</td><td class="n">' + u2(v) + '</td></tr>'; }
   function grp(l) { return '<tr class="g"><td colspan="2">' + l + '</td></tr>'; }
@@ -409,17 +409,17 @@
       var e = d && d[k], sims = e ? e.s : [];
       if (!sims.length) {
         setModo('impo'); $('ic-der').value = aec;
-        hint('Posición ' + k + ': arancel externo común ' + pc(aec) + '%. El derecho real puede ser distinto: confirmalo con tu despachante.');
+        hint('Posición ' + esc(k) + ': arancel externo común ' + pc(aec) + '%. El derecho real puede ser distinto: confirmalo con tu despachante.');
         return calc();
       }
       var dies = sims.map(function (x) { return x[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
       if (op === 'expo') {
         var c = sims[0]; setModo('expo'); $('ic-de').value = c[2]; $('ic-re').value = c[3];
         var res = sims.map(function (x) { return x[3]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
-        hint('Posición ' + k + ': derecho de exportación ' + pc(c[2]) + '% y reintegro ' + pc(c[3]) + '% (SIM ' + c[0] + ', Arancel Integrado de ARCA).' + (res.length > 1 ? ' Según envase o variedad el reintegro va de ' + pc(Math.min.apply(null, res)) + '% a ' + pc(Math.max.apply(null, res)) + '%.' : ''), true);
+        hint('Posición ' + esc(k) + ': derecho de exportación ' + pc(c[2]) + '% y reintegro ' + pc(c[3]) + '% (SIM ' + esc(c[0]) + ', Arancel Integrado de ARCA).' + (res.length > 1 ? ' Según envase o variedad el reintegro va de ' + pc(Math.min.apply(null, res)) + '% a ' + pc(Math.max.apply(null, res)) + '%.' : ''), true);
       } else {
         setModo('impo'); $('ic-der').value = sims[0][1];
-        hint('Posición ' + k + ': derecho de importación ' + pc(sims[0][1]) + '% (SIM ' + sims[0][0] + ', Arancel Integrado de ARCA).' + (dies.length > 1 ? ' Según el producto exacto puede ser ' + dies.map(pc).join('%, ') + '%: mirá la ficha.' : ''), true);
+        hint('Posición ' + esc(k) + ': derecho de importación ' + pc(sims[0][1]) + '% (SIM ' + esc(sims[0][0]) + ', Arancel Integrado de ARCA).' + (dies.length > 1 ? ' Según el producto exacto puede ser ' + dies.map(pc).join('%, ') + '%: mirá la ficha.' : ''), true);
       }
       calc();
     });
